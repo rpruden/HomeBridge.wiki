@@ -1,6 +1,6 @@
 # Reolink Security Cameras with HomeKit
 ## Pre-Requisites
-This is just a quick post showing how to setup Reolink cameras for use in HomeKit. Your mileage may vary depending on camera models and other factors. I will likely add this to Github so that I can keep the guide up to date. 
+This is just a quick post showing how to setup Reolink cameras for use in HomeKit. Your mileage may vary depending on camera models and other factors. I will try to keep this guide up to date.
 
 In order to get Reolink Security Cameras to work properly with HomeKit you will need the following;
 
