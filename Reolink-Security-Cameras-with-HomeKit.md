@@ -10,15 +10,15 @@ In order to get Reolink Security Cameras to work properly with HomeKit you will 
      * iPad or iPhone that are ALWAYS HOME
 * Homebridge Device
      * DIY, This can be installed on a Raspberry Pi, Windows, Macos, and various Linux devices.
-     * HOOBS
-     * Home Assistant Blue
+     * HOOBS (https://hoobs.org)
+     * Home Assistant Blue (https://www.home-assistant.io/blue/)
 * HomeBridge Plugin
      * Camera FFmpeg plugin
 * A Reolink device which supports RTMP streams (most of them do)
      * An NVR is best because you can access all cameras using the came connection information
 
 
-I will not go into detail about how to setup a Homebridge device, but there is a lot of information that can be found here; https://homebridge.io or here; https://github.com/homebridge/homebridge. You can also get pre-configured devices from https://hoobs.org. If you lack the technical knowledge to install or configure a Raspberry Pi, you should choose the HOOBS option and just purchase one.
+I will not go into detail about how to setup a Homebridge device, but there is a lot of information that can be found here; https://homebridge.io or here; https://github.com/homebridge/homebridge. You can also get pre-configured devices from Hoobs or HomeAssistant blue. I have not personally used either of those devices though. If you lack the technical knowledge to install or configure a Raspberry Pi, you should choose one of the pre-configured options above.
 
 ## Getting Started
 To get started, you will need an installation of homebridge with the UI configured.
