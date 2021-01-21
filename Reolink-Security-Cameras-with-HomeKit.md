@@ -21,9 +21,9 @@ In order to get Reolink Security Cameras to work properly with HomeKit you will 
 I will not go into detail about how to setup a Homebridge device, but there is a lot of information that can be found here; https://homebridge.io or https://github.com/homebridge/homebridge. You can also get pre-configured devices from https://hoobs.org. If you lack the technical knowledge to install or configure a Raspberry Pi, you should choose the HOOBS option and just purchase one.
 
 ## Getting Started
-To get started, you will need an installation of homebridge with the UI configured that you can login to.
+To get started, you will need an installation of homebridge with the UI configured.
 
-Once you login, you should see a status screen along with a QR code for adding the home Bridge to HomeKit. You do not need to add the HomeBridge device to Homekit just yet.
+Once you login, you should see a status screen along with a QR code for adding the home Bridge to HomeKit. You do not need to add the HomeBridge device to Homekit just yet, but if you already have it added that is ok.
 
 You should start by clicking on the plugins tab and searching for the plugin named, “Homebridge Camera FFmpeg”. Install that plugin and re-boot as necessary if required.
 
@@ -47,22 +47,30 @@ Check the box for Enable Audio if you want to pass that through as well.
 
 The branding section is optional. It just determines what brand/serial/model number the devices show up as in HomeKit.
 
-The Video Output section should match the specs of your particular cameras. In my case I set the following;
+### Video Output
+_UPDATED_
+The Video Output section should match the specs of your particular cameras or can be left blank. I have found that the most important detail for having the video appear clear and crisp is to have a high maximum bitrate. Unfortunately Homekit does not request video using the maximums unless you check the box to "Force Maximums".
 
-Unbridge Camera: Unchecked (I have not experimented with this feature)
-Max Concurrent Streams: 8
-Maximum Width: 2560
-Maximum Height: 1440
-Maximim Framerate: 30
-Maximum Bitrate: 6144
-Force Maximums: Unchecked (I have not experimented with this feature)
+While experimenting with this, I have found that if I specify any resolution higher than 1920x1080 while forcing maximums, the stream will fail to load. What I have done instead is leave the Width and Height blank so that HomeKit can choose the resolution on its own (it will choose 720). I set the frame-rate to 0 which uses the setting assigned to the camera in the Reolink settings, then I set a higher bitrate of 6144 and checked the box to force maximums. This results in me getting a high bitrate, high frame-rate, 720p stream to the HomeKit app that looks smooth and clear. A bitrate of between 2000-3000 may be enough. I used 6144, because that is what I have my cameras setup as at the NVR.
 
+In my case my settings look like this;
+
+* Unbridge Camera: Unchecked (I have not experimented with this feature)
+* Max Concurrent Streams: 8
+* Maximum Width: blank (will show a default grayed out value when blanked out)
+* Maximum Height: blank (will show a default grayed out value when blanked out)
+* Maximim Framerate: 0
+* Maximum Bitrate: 6144
+* Force Maximums: Checked
+
+### Advanced
 The Advanced Section should be set as follows for a Raspberry Pi.
 
-Video Codec: h264_omx
-Packet Size: 1316
-Video Stream: 0:2
-Audio Stream: blank
-Encoder Options” -preset ultrafast -tune zerolatency
+* Video Codec: h264_omx
+* Packet Size: 1316
+* Video Stream: blank
+* Audio Stream: blank
+* Encoder Options” -preset ultrafast -tune zerolatency
 
+### Additional Cameras
 From there you will just repeat the same steps for each camera. If using individual cameras, you should update the IP address, username, and password for the URL’s that are used. If you are using an NVR, you will update the Channel number in the URL. 0 = Channel 1, 1 = Channel 2, etc. There are TWO places to update the channel on the NVR URL and 1 place to update it on the Still Image source URL.
