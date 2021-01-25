@@ -79,3 +79,6 @@ This section is not required or covered in this guide.
 
 ### Additional Cameras
 From there you will just repeat the same steps for each camera. If using individual cameras, you should update the IP address, username, and password for the URL’s that are used. If you are using an NVR, you will update the Channel number in the URL. 0 = Channel 1, 1 = Channel 2, etc. There are TWO places to update the channel on the NVR URL and 1 place to update it on the Still Image source URL.
+
+## Motion Detection
+Motion detection is not a feature that works or is passed through directly from the cameras. I have been able to work around this by running an SMTP server on the Raspberry Pi that sends HTTP Posts to the Doorbell/Motion sensors in the Homebridge Camera FFmpeg plugin. I borrowed code from [https://github.com/Zingle/smtp2http](https://github.com/Zingle/smtp2http) and was able to modify the code with help from a friend of mine. You can find the current fork of this project at, [https://github.com/rpruden/smtp2http](https://github.com/rpruden/smtp2http).
