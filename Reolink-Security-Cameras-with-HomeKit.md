@@ -53,7 +53,7 @@ The branding section is optional. It just determines what brand/serial/model num
 _UPDATED_
 The Video Output section should match the specs of your particular cameras or can be left blank. I have found that the most important detail for having the video appear clear and crisp is to have a high maximum bitrate. Unfortunately Homekit does not request video using the maximums unless you check the box to "Force Maximums".
 
-While experimenting with this, I have found that if I specify any resolution higher than 1920x1080 while forcing maximums, the stream will fail to load. What I have done instead is leave the Width and Height blank so that HomeKit can choose the resolution on its own (it will choose 720). I set the frame-rate to 0 which uses the setting assigned to the camera in the Reolink settings, then I set a higher bitrate of 6144 and checked the box to force maximums. This results in me getting a high bitrate, high frame-rate, 720p stream to the HomeKit app that looks smooth and clear. A bitrate of between 2000-3000 may be enough. I used 6144, because that is what I have my cameras setup as at the NVR.
+While experimenting with this, I have found that if I specify any resolution higher than 1920x1080 while forcing maximums, the stream will fail to load. What I have done instead is leave the Width and Height blank so that HomeKit can choose the resolution on its own (it will choose 720). I set the frame-rate to 0 which uses the setting assigned to the camera in the Reolink settings, then I set a higher bitrate of 2048 and checked the box to force maximums. This results in me getting a higher bitrate, high frame-rate, 720p stream to the HomeKit app that looks smooth and clear.
 
 In my case my settings look like this;
 
@@ -62,13 +62,15 @@ In my case my settings look like this;
 * Maximum Width: blank (will show a default grayed out value when blanked out)
 * Maximum Height: blank (will show a default grayed out value when blanked out)
 * Maximim Framerate: 0
-* Maximum Bitrate: 6144
+* Maximum Bitrate: 2048
 * Force Maximums: Checked
 
 ### Advanced
 The Advanced Section should be set as follows for a Raspberry Pi.
 
-* Video Codec: h264_omx
+* Video Codec: libx264
+*     I previously used h264_omx. It works well for Raspberry Pi, except it doesn't support video streams larger than 1080p
+*     I have had better luck using libx264. The streams load faster and support higher resolutions.
 * Packet Size: 1316
 * Video Stream: blank
 * Audio Stream: blank
